@@ -45,11 +45,19 @@ export function PresetDialog({ onCreate, onEdit }: PresetDialogProps) {
                   const durationMinutes = Number(
                     formData.get("durationMinutes") as string,
                   );
+                  const leadMinutes = Number(
+                    formData.get("leadMinutes") as string,
+                  );
 
                   if (isEditMode && payload) {
-                    handleEdit({ ...payload, title, durationMinutes });
+                    handleEdit({
+                      ...payload,
+                      title,
+                      durationMinutes,
+                      leadMinutes,
+                    });
                   } else {
-                    handleCreate({ title, durationMinutes });
+                    handleCreate({ title, durationMinutes, leadMinutes });
                   }
                 }}
                 {...props}
@@ -71,6 +79,12 @@ export function PresetDialog({ onCreate, onEdit }: PresetDialogProps) {
                 defaultValue={payload?.durationMinutes}
                 name="durationMinutes"
                 placeholder="Duration (minutes)"
+              />
+              <Input
+                type="number"
+                defaultValue={payload?.leadMinutes}
+                name="leadMinutes"
+                placeholder="Lead (minutes)"
               />
             </div>
             <DialogFooter>

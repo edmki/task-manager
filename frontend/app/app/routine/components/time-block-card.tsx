@@ -12,6 +12,7 @@ type TimeBlockCardProps = {
   title: string;
   startTime: Date;
   endTime: Date;
+  leadMinutes: number;
 };
 
 export function TimeBlockCard({
@@ -19,6 +20,7 @@ export function TimeBlockCard({
   title,
   startTime,
   endTime,
+  leadMinutes,
 }: TimeBlockCardProps) {
   const { ref } = useDraggable({ id });
   const { dayStartMinutes } = useSettings();
@@ -28,9 +30,10 @@ export function TimeBlockCard({
     startOfDay(startTime),
   );
   const durationMinutes = differenceInMinutes(endTime, startTime);
+  const leadHeight = leadMinutes * PIXELS_PER_MINUTE;
+  const height = durationMinutes * PIXELS_PER_MINUTE;
 
   const top = (minutesFromMidnight - dayStartMinutes) * PIXELS_PER_MINUTE;
-  const height = durationMinutes * PIXELS_PER_MINUTE;
 
   const isCompact = durationMinutes < TIME_INTERVAL_MINUTES * 2;
 
@@ -43,10 +46,16 @@ export function TimeBlockCard({
     <DialogTrigger
       ref={ref}
       handle={dialogHandle}
-      payload={{ id, title, startTime, endTime }}
+      payload={{ id, title, startTime, endTime, leadMinutes }}
       className="bg-zinc-800 rounded-md p-2 absolute w-full cursor-grab text-sm flex flex-col flex-wrap gap-0.5 items-start"
       style={{ top, height }}
     >
+      {leadMinutes > 0 && (
+        <div
+          className="w-full absolute left-0 rounded-t-md bg-[repeating-linear-gradient(135deg,theme(colors.zinc.800)_0px_4px,transparent_4px_8px)]"
+          style={{ height: leadHeight, top: -leadHeight }}
+        />
+      )}
       <div className="flex flex-col flex-wrap justify-center items-start gap-1 max-h-full">
         <span className="block leading-none">{title}</span>
         {isCompact ? (

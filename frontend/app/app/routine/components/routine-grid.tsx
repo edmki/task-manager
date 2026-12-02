@@ -53,6 +53,7 @@ export function RoutineGrid({ intervals, timeBlocks }: RoutineGridProps) {
               title={timeBlock.title}
               startTime={timeBlock.startTime}
               endTime={timeBlock.endTime}
+              leadMinutes={timeBlock.leadMinutes}
             />
           ))}
         </div>

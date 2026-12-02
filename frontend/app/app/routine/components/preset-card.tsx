@@ -10,6 +10,7 @@ type PresetCardProps = {
   id: string;
   title: string;
   duration: number;
+  leadMinutes: number;
   isOverlay?: boolean;
 };
 
@@ -17,6 +18,7 @@ export function PresetCard({
   id,
   title,
   duration,
+  leadMinutes,
   isOverlay,
 }: PresetCardProps) {
   const dialogHandle = usePresetDialog();
@@ -52,6 +54,7 @@ export function PresetCard({
         id,
         title,
         durationMinutes: duration,
+        leadMinutes,
       }}
     >
       <span className="block">{title}</span>

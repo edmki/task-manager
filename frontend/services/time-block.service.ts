@@ -6,7 +6,7 @@ export type TimeBlock = {
   title: string;
   startTime: Date;
   endTime: Date;
-  leadMinutes?: number; // not implemented yet
+  leadMinutes: number;
 };
 
 export type ListTimeBlocksParams = DateRange;
@@ -39,9 +39,6 @@ export const timeBlockService = {
       .then((r) => toTimeBlock(r.data)),
   update: (data: UpdateTimeBlockInput): Promise<TimeBlock> =>
     api
-      .put<TimeBlockDto>(`/time-blocks/${data.id}`, {
-        ...data.data,
-        leadMinutes: 10,
-      })
+      .put<TimeBlockDto>(`/time-blocks/${data.id}`, data)
       .then((r) => toTimeBlock(r.data)),
 };

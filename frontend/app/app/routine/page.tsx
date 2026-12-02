@@ -56,6 +56,7 @@ export default function RoutinePage() {
         title: block.title,
         startTime: newStartTime,
         endTime: newEndTime,
+        leadMinutes: block.leadMinutes,
       },
     });
   };
@@ -70,7 +71,12 @@ export default function RoutinePage() {
 
     if (hasOverlap(timeBlocks ?? [], startTime, endTime)) return;
 
-    createTimeBlock({ title: preset.title, startTime, endTime });
+    createTimeBlock({
+      title: preset.title,
+      startTime,
+      endTime,
+      leadMinutes: preset.leadMinutes,
+    });
   };
 
   const handleDragEnd: ComponentProps<typeof DragDropProvider>["onDragEnd"] = ({
@@ -105,6 +111,7 @@ export default function RoutinePage() {
               id={preset.id}
               title={preset.title}
               duration={preset.durationMinutes}
+              leadMinutes={preset.leadMinutes}
             />
           ))}
         </PresetsSidebar>
@@ -117,6 +124,7 @@ export default function RoutinePage() {
             data: {
               title: data.title,
               durationMinutes: data.durationMinutes,
+              leadMinutes: data.leadMinutes,
             },
           })
         }
@@ -130,6 +138,7 @@ export default function RoutinePage() {
               title: data.title,
               startTime: data.startTime,
               endTime: data.endTime,
+              leadMinutes: data.leadMinutes,
             },
           })
         }
