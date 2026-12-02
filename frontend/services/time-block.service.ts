@@ -39,6 +39,6 @@ export const timeBlockService = {
       .then((r) => toTimeBlock(r.data)),
   update: (data: UpdateTimeBlockInput): Promise<TimeBlock> =>
     api
-      .put<TimeBlockDto>(`/time-blocks/${data.id}`, data)
+      .put<TimeBlockDto>(`/time-blocks/${data.id}`, data.data)
       .then((r) => toTimeBlock(r.data)),
 };

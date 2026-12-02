@@ -18,5 +18,7 @@ export const presetsService = {
   create: (data: CreatePresetInput): Promise<Preset> =>
     api.post<Preset>("/time-block-presets", data).then((r) => r.data),
   update: (data: UpdatePresetInput): Promise<Preset> =>
-    api.put<Preset>(`/time-block-presets/${data.id}`, data).then((r) => r.data),
+    api
+      .put<Preset>(`/time-block-presets/${data.id}`, data.data)
+      .then((r) => r.data),
 };
