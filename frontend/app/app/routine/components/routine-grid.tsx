@@ -8,6 +8,7 @@ import { PIXELS_PER_MINUTE, TIME_INTERVAL_MINUTES } from "@/constants/settings";
 import { getBorderClass } from "@/lib/routine-grid";
 import { DateNavigator } from "./date-navigator";
 import { minutesToHours } from "date-fns";
+import { useMemo } from "react";
 
 export type RoutineGridProps = {
   intervals: TimeIntervalData[];
@@ -15,6 +16,11 @@ export type RoutineGridProps = {
 };
 export function RoutineGrid({ intervals, timeBlocks }: RoutineGridProps) {
   const { dayStartMinutes, dayEndMinutes } = useSettings();
+  const currentTimeIndicatorPosition = useMemo(() => {
+    const now = new Date();
+    const minutesSinceStartOfDay = now.getHours() * 60 + now.getMinutes();
+    return (minutesSinceStartOfDay - dayStartMinutes) * PIXELS_PER_MINUTE;
+  }, [dayStartMinutes]);
 
   return (
     <div className="flex-1 w-full px-6 mt-16">
@@ -33,6 +39,10 @@ export function RoutineGrid({ intervals, timeBlocks }: RoutineGridProps) {
           </div>
         </div>
         <div className="flex-1 relative">
+          <div
+            className="absolute left-0 right-0 h-[2px] bg-red-800 z-10"
+            style={{ top: `${currentTimeIndicatorPosition}px` }}
+          />
           <div className="flex flex-col border-b border-zinc-800">
             {intervals.map((interval, index) => (
               <TimeInterval
