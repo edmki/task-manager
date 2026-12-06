@@ -6,9 +6,11 @@ import {
   DialogTitle,
   Dialog,
 } from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { usePresetDialog } from "@/hooks/routine/use-preset-dialog";
 import { Preset } from "@/services/presets.service";
+import { texts } from "@/texts";
 
 type PresetDialogProps = {
   onCreate: (data: Omit<Preset, "id">) => void;
@@ -69,23 +71,36 @@ export function PresetDialog({ onCreate, onEdit }: PresetDialogProps) {
             </DialogHeader>
 
             <div className="space-y-4">
-              <Input
-                defaultValue={payload?.title}
-                name="title"
-                placeholder="Preset Title"
-              />
-              <Input
-                type="number"
-                defaultValue={payload?.durationMinutes}
-                name="durationMinutes"
-                placeholder="Duration (minutes)"
-              />
-              <Input
-                type="number"
-                defaultValue={payload?.leadMinutes}
-                name="leadMinutes"
-                placeholder="Lead (minutes)"
-              />
+              <Field>
+                <FieldLabel htmlFor="title">
+                  {texts.routine.preset.fields.title}
+                </FieldLabel>
+                <Input defaultValue={payload?.title} name="title" />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="durationMinutes">
+                  {texts.routine.preset.fields.durationMinutes}
+                </FieldLabel>
+                <Input
+                  type="number"
+                  defaultValue={payload?.durationMinutes}
+                  name="durationMinutes"
+                  step="15"
+                  min="15"
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="leadMinutes">
+                  {texts.routine.preset.fields.leadMinutes}
+                </FieldLabel>
+                <Input
+                  type="number"
+                  defaultValue={payload?.leadMinutes}
+                  name="leadMinutes"
+                  step="5"
+                  min="0"
+                />
+              </Field>
             </div>
             <DialogFooter>
               <Button type="submit">{isEditMode ? "Update" : "Create"}</Button>

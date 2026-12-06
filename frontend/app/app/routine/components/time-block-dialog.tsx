@@ -12,6 +12,8 @@ import { TIME_INTERVAL_MINUTES } from "@/constants/settings";
 import { useSelectedDate } from "@/hooks/routine/use-selected-date";
 import { useTimeBlockDialog } from "@/hooks/routine/use-time-block-dialog";
 import { TimeBlock } from "@/services/time-block.service";
+import { texts } from "@/texts";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const TIME_FORMAT = "HH:mm";
 
@@ -74,12 +76,22 @@ export function TimeBlockDialog({ onCreate, onEdit }: TimeBlockDialogProps) {
                     baseDate,
                   );
 
+                  const leadMinutes = Number(
+                    formData.get("leadMinutes") as string,
+                  );
+
                   if (!isValid(startTime) || !isValid(endTime)) return;
 
                   if (payload) {
-                    handleEdit({ ...payload, title, startTime, endTime });
+                    handleEdit({
+                      ...payload,
+                      title,
+                      startTime,
+                      endTime,
+                      leadMinutes,
+                    });
                   } else {
-                    handleCreate({ title, startTime, endTime });
+                    handleCreate({ title, startTime, endTime, leadMinutes });
                   }
                 }}
                 {...props}
@@ -91,35 +103,64 @@ export function TimeBlockDialog({ onCreate, onEdit }: TimeBlockDialogProps) {
             </DialogHeader>
 
             <div className="space-y-4">
-              <Input
-                key={`title-${payload?.id ?? "new"}`}
-                defaultValue={payload?.title}
-                name="title"
-                placeholder="Time Block Title"
-                required
-              />
-              <Input
-                key={`start-${payload?.id ?? "new"}`}
-                type="time"
-                name="startTime"
-                aria-label="Start time"
-                step={TIME_INTERVAL_MINUTES * 60}
-                defaultValue={
-                  payload ? format(payload.startTime, TIME_FORMAT) : undefined
-                }
-                required
-              />
-              <Input
-                key={`end-${payload?.id ?? "new"}`}
-                type="time"
-                name="endTime"
-                aria-label="End time"
-                step={TIME_INTERVAL_MINUTES * 60}
-                defaultValue={
-                  payload ? format(payload.endTime, TIME_FORMAT) : undefined
-                }
-                required
-              />
+              <Field>
+                <FieldLabel htmlFor="title">
+                  {texts.routine.timeBlock.fields.title}
+                </FieldLabel>
+                <Input
+                  key={`title-${payload?.id ?? "new"}`}
+                  defaultValue={payload?.title}
+                  name="title"
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="startTime">
+                  {texts.routine.timeBlock.fields.startTime}
+                </FieldLabel>
+                <Input
+                  key={`start-${payload?.id ?? "new"}`}
+                  type="time"
+                  name="startTime"
+                  aria-label="Start time"
+                  step={TIME_INTERVAL_MINUTES * 60}
+                  defaultValue={
+                    payload ? format(payload.startTime, TIME_FORMAT) : undefined
+                  }
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="endTime">
+                  {texts.routine.timeBlock.fields.endTime}
+                </FieldLabel>
+                <Input
+                  key={`end-${payload?.id ?? "new"}`}
+                  type="time"
+                  name="endTime"
+                  aria-label="End time"
+                  step={TIME_INTERVAL_MINUTES * 60}
+                  defaultValue={
+                    payload ? format(payload.endTime, TIME_FORMAT) : undefined
+                  }
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="leadMinutes">
+                  {texts.routine.timeBlock.fields.leadMinutes}
+                </FieldLabel>
+                <Input
+                  key={`lead-${payload?.id ?? "new"}`}
+                  type="number"
+                  name="leadMinutes"
+                  aria-label="Lead time"
+                  defaultValue={payload?.leadMinutes}
+                  step="5"
+                  min="0"
+                  required
+                />
+              </Field>
             </div>
 
             <DialogFooter>

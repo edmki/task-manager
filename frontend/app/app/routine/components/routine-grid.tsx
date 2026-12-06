@@ -17,10 +17,9 @@ export function RoutineGrid({ intervals, timeBlocks }: RoutineGridProps) {
   const { dayStartMinutes, dayEndMinutes } = useSettings();
 
   return (
-    <div className="flex-1 w-full px-4 mt-16">
-      <h1>Rotina</h1>
+    <div className="flex-1 w-full px-6 mt-16">
       <DateNavigator />
-      <div className="flex gap-4 mt-8  max-w-3xl">
+      <div className="flex gap-4 mt-8">
         <div className="flex flex-col text-zinc-400 text-sm -top-2 relative">
           {Array.from({
             length: minutesToHours(dayEndMinutes - dayStartMinutes),
