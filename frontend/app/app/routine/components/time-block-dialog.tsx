@@ -164,7 +164,11 @@ export function TimeBlockDialog({ onCreate, onEdit }: TimeBlockDialogProps) {
             </div>
 
             <DialogFooter>
-              <Button type="submit">{isEditMode ? "Save" : "Create"}</Button>
+              <Button type="submit">
+                {isEditMode
+                  ? texts.common.actions.save
+                  : texts.common.actions.create}
+              </Button>
             </DialogFooter>
           </DialogContent>
         );

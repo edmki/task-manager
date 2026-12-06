@@ -103,7 +103,11 @@ export function PresetDialog({ onCreate, onEdit }: PresetDialogProps) {
               </Field>
             </div>
             <DialogFooter>
-              <Button type="submit">{isEditMode ? "Update" : "Create"}</Button>
+              <Button type="submit">
+                {isEditMode
+                  ? texts.common.actions.save
+                  : texts.common.actions.create}
+              </Button>
             </DialogFooter>
           </DialogContent>
         );
