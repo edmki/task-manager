@@ -1,6 +1,5 @@
 import { cn } from "cn";
 import { TimeIntervalData } from "@/hooks/routine/use-time-grid";
-import { useSettings } from "@/hooks/use-settings";
 import { TimeBlock } from "@/services/time-block.service";
 import { TimeBlockCard } from "./time-block-card";
 import { TimeInterval } from "./time-interval";
@@ -9,6 +8,7 @@ import { getBorderClass } from "@/lib/routine-grid";
 import { DateNavigator } from "./date-navigator";
 import { minutesToHours } from "date-fns";
 import { useMemo } from "react";
+import { useSettings } from "@/contexts/settings";
 
 export type RoutineGridProps = {
   intervals: TimeIntervalData[];

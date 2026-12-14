@@ -2,10 +2,10 @@
 
 import { useDraggable } from "@dnd-kit/react";
 import { differenceInMinutes, format, startOfDay } from "date-fns";
-import { useSettings } from "@/hooks/use-settings";
 import { PIXELS_PER_MINUTE, TIME_INTERVAL_MINUTES } from "@/constants/settings";
 import { useTimeBlockDialog } from "@/hooks/routine/use-time-block-dialog";
 import { DialogTrigger } from "@/components/ui/dialog";
+import { useSettings } from "@/contexts/settings";
 
 type TimeBlockCardProps = {
   id: string;

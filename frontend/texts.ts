@@ -4,6 +4,8 @@ export const texts = {
       create: "Criar",
       save: "Salvar",
     },
+    loading: "Carregando...",
+    loadError: "Erro ao carregar os dados. Tente novamente.",
   },
   routine: {
     preset: {
@@ -21,5 +23,10 @@ export const texts = {
         leadMinutes: "Tempo de preparação (minutos)",
       },
     },
+    nextTimeBlock: "Depois",
+    noCurrentTimeBlock: "Nada pedindo sua atenção agora.",
+    noUpcomingTimeBlocks: "Este é o último bloco do dia.",
+    allDone: "Você chegou ao fim do cronograma.",
+    toNextTimeBlock: "até",
   },
 };

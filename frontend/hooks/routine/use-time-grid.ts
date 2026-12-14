@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { useSettings } from "../use-settings";
 import { TIME_INTERVAL_MINUTES } from "@/constants/settings";
 import { addMinutes, parse } from "date-fns";
+import { useSettings } from "@/contexts/settings";
 
 export type TimeIntervalData = {
   id: string;
