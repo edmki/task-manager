@@ -17,6 +17,7 @@ import { TimeBlockPresetProps } from 'domain/entities/time-block-preset'
 })
 @Check('ck_time_block_presets_duration', '"durationMinutes" > 0')
 @Check('ck_time_block_presets_lead', '"leadMinutes" >= 0')
+@Check('ck_time_block_presets_color', `"color" ~ '^#[0-9A-Fa-f]{6}$'`)
 export class TimeBlockPresetSchema implements TimeBlockPresetProps {
   @PrimaryColumn('uuid')
   id: string
@@ -32,6 +33,9 @@ export class TimeBlockPresetSchema implements TimeBlockPresetProps {
 
   @Column('int', { default: 10 })
   leadMinutes: number
+
+  @Column('text', { nullable: true })
+  color: string | null
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date
