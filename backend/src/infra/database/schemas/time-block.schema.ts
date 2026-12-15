@@ -17,6 +17,7 @@ import { TimeBlockProps } from 'domain/entities/time-block'
 @Index('idx_time_blocks_user_start', ['userId', 'startTime'])
 @Check('ck_time_blocks_range', '"endTime" > "startTime"')
 @Check('ck_time_blocks_lead', '"leadMinutes" >= 0')
+@Check('ck_time_blocks_color', `"color" ~ '^#[0-9A-Fa-f]{6}$'`)
 export class TimeBlockSchema implements TimeBlockProps {
   @PrimaryColumn('uuid')
   id: string
@@ -45,6 +46,9 @@ export class TimeBlockSchema implements TimeBlockProps {
 
   @Column('int', { default: 0 })
   leadMinutes: number
+
+  @Column('text', { nullable: true })
+  color: string | null
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date
