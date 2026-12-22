@@ -8,6 +8,7 @@ export interface UpdateTimeBlockParams {
   startTime?: Date
   endTime?: Date
   leadMinutes?: number
+  color?: string | null
 }
 
 @Injectable()
@@ -24,6 +25,7 @@ export class UpdateTimeBlock {
     if (params.leadMinutes !== undefined) {
       timeBlock.updateLeadMinutes(params.leadMinutes)
     }
+    if (params.color !== undefined) timeBlock.updateColor(params.color)
     if (params.startTime !== undefined || params.endTime !== undefined) {
       timeBlock.reschedule(
         params.startTime ?? timeBlock.startTime,
@@ -40,6 +42,7 @@ export class UpdateTimeBlock {
       endTime: saved.endTime,
       durationMinutes: saved.durationMinutes,
       leadMinutes: saved.leadMinutes,
+      color: saved.color,
       leadStartTime: saved.leadStartTime,
       updatedAt: saved.updatedAt,
     }

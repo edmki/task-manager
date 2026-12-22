@@ -5,6 +5,7 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   MaxLength,
   Min,
   ValidateIf,
@@ -37,4 +38,10 @@ export class CreateTimeBlockRequest {
   @IsInt()
   @Min(0)
   leadMinutes?: number
+
+  @ApiPropertyOptional({ example: '#FF0000', nullable: true })
+  @IsOptional()
+  @IsString()
+  @Matches(/^#[0-9A-Fa-f]{6}$/)
+  color?: string | null
 }

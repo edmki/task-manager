@@ -50,6 +50,7 @@ export class PostgresTimeBlockRepository implements TimeBlockRepository {
       startTime: schema.startTime,
       endTime: schema.endTime,
       leadMinutes: schema.leadMinutes,
+      color: schema.color,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     })
@@ -64,6 +65,7 @@ export class PostgresTimeBlockRepository implements TimeBlockRepository {
     schema.userId = timeBlock.userId
     schema.presetId = timeBlock.presetId
     schema.leadMinutes = timeBlock.leadMinutes
+    schema.color = timeBlock.color
     schema.createdAt = timeBlock.createdAt
     schema.updatedAt = timeBlock.updatedAt
     return schema

@@ -26,6 +26,7 @@ export class UpdateTimeBlockController {
       startTime: new Date(body.startTime),
       endTime: new Date(body.endTime),
       leadMinutes: body.leadMinutes,
+      color: body.color,
     })
   }
 }

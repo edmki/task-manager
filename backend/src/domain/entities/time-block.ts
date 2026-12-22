@@ -8,6 +8,7 @@ export interface TimeBlockProps {
   startTime: Date
   endTime: Date
   leadMinutes: number
+  color: string | null
   createdAt: Date
   updatedAt: Date
 }
@@ -32,6 +33,12 @@ function assertLead(minutes: number): void {
   }
 }
 
+function assertColor(color: string | null): void {
+  if (color !== null && !/^#[0-9A-Fa-f]{6}$/.test(color)) {
+    throw new Error('TimeBlock color must be a valid hex color or null')
+  }
+}
+
 function assertValidDate(date: Date, name: string): void {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
     throw new Error(`TimeBlock ${name} must be a valid date`)
@@ -52,6 +59,7 @@ export class TimeBlock {
   constructor(props: TimeBlockProps) {
     assertTitle(props.title)
     assertLead(props.leadMinutes)
+    assertColor(props.color)
     assertRange(props.startTime, props.endTime)
     this.props = {
       ...props,
@@ -78,6 +86,7 @@ export class TimeBlock {
         params.startTime.getTime() + preset.durationMinutes * MS_PER_MINUTE,
       ),
       leadMinutes: preset.leadMinutes,
+      color: preset.color,
       createdAt: now,
       updatedAt: now,
     })
@@ -104,6 +113,9 @@ export class TimeBlock {
   get leadMinutes() {
     return this.props.leadMinutes
   }
+  get color() {
+    return this.props.color
+  }
   get createdAt() {
     return new Date(this.props.createdAt)
   }
@@ -128,6 +140,12 @@ export class TimeBlock {
   updateLeadMinutes(minutes: number): void {
     assertLead(minutes)
     this.props.leadMinutes = minutes
+    this.props.updatedAt = new Date()
+  }
+
+  updateColor(color: string | null): void {
+    assertColor(color)
+    this.props.color = color
     this.props.updatedAt = new Date()
   }
 

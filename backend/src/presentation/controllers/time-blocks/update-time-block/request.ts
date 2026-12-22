@@ -1,5 +1,13 @@
-import { ApiProperty } from '@nestjs/swagger'
-import { IsDateString, IsInt, IsString, MaxLength, Min } from 'class-validator'
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
+import {
+  IsDateString,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+  Min,
+} from 'class-validator'
 
 export class UpdateTimeBlockRequest {
   @ApiProperty({ example: 'Foco', maxLength: 120 })
@@ -19,4 +27,10 @@ export class UpdateTimeBlockRequest {
   @IsInt()
   @Min(0)
   leadMinutes: number
+
+  @ApiPropertyOptional({ example: '#FF0000', nullable: true })
+  @IsOptional()
+  @IsString()
+  @Matches(/^#[0-9A-Fa-f]{6}$/)
+  color?: string | null
 }

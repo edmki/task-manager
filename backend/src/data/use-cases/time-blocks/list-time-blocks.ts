@@ -19,6 +19,7 @@ export class ListTimeBlocks {
       endTime: timeBlock.endTime,
       durationMinutes: timeBlock.durationMinutes,
       leadMinutes: timeBlock.leadMinutes,
+      color: timeBlock.color,
       leadStartTime: timeBlock.leadStartTime,
       createdAt: timeBlock.createdAt,
       updatedAt: timeBlock.updatedAt,

@@ -15,6 +15,7 @@ export interface CreateTimeBlockParams {
   title?: string
   endTime?: Date
   leadMinutes?: number
+  color?: string | null
 }
 
 @Injectable()
@@ -35,10 +36,11 @@ export class CreateTimeBlock {
       if (
         params.title !== undefined ||
         params.endTime !== undefined ||
-        params.leadMinutes !== undefined
+        params.leadMinutes !== undefined ||
+        params.color !== undefined
       ) {
         throw new BadRequestException(
-          'title, endTime and leadMinutes cannot be set when using a preset',
+          'title, endTime, leadMinutes and color cannot be set when using a preset',
         )
       }
       timeBlock = TimeBlock.fromPreset(preset, {
@@ -60,6 +62,7 @@ export class CreateTimeBlock {
         startTime: params.startTime,
         endTime: params.endTime,
         leadMinutes: params.leadMinutes ?? 0,
+        color: params.color ?? null,
         createdAt: now,
         updatedAt: now,
       })
@@ -74,6 +77,7 @@ export class CreateTimeBlock {
       endTime: saved.endTime,
       durationMinutes: saved.durationMinutes,
       leadMinutes: saved.leadMinutes,
+      color: saved.color,
       leadStartTime: saved.leadStartTime,
       createdAt: saved.createdAt,
       updatedAt: saved.updatedAt,

@@ -24,6 +24,7 @@ export class CreateTimeBlockController {
       startTime: new Date(body.startTime),
       endTime: body.endTime ? new Date(body.endTime) : undefined,
       leadMinutes: body.leadMinutes,
+      color: body.color,
       userId: user.id,
     })
   }
