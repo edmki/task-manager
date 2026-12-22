@@ -7,6 +7,7 @@ export interface UpdateTimeBlockPresetParams {
   title?: string
   durationMinutes?: number
   leadMinutes?: number
+  color?: string | null
 }
 
 @Injectable()
@@ -26,7 +27,9 @@ export class UpdateTimeBlockPreset {
     if (params.leadMinutes !== undefined) {
       preset.updateLeadMinutes(params.leadMinutes)
     }
-
+    if (params.color !== undefined) {
+      preset.updateColor(params.color)
+    }
     const saved = await this.repository.save(preset)
     return {
       id: saved.id,
@@ -34,6 +37,7 @@ export class UpdateTimeBlockPreset {
       durationMinutes: saved.durationMinutes,
       leadMinutes: saved.leadMinutes,
       updatedAt: saved.updatedAt,
+      color: saved.color,
     }
   }
 }

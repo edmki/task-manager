@@ -8,6 +8,7 @@ export interface CreateTimeBlockPresetParams {
   durationMinutes: number
   leadMinutes?: number
   userId: string
+  color?: string | null
 }
 
 @Injectable()
@@ -22,6 +23,7 @@ export class CreateTimeBlockPreset {
       title: params.title,
       durationMinutes: params.durationMinutes,
       leadMinutes: params.leadMinutes ?? 10,
+      color: params.color ?? null,
       createdAt: now,
       updatedAt: now,
     })
@@ -32,6 +34,7 @@ export class CreateTimeBlockPreset {
       title: saved.title,
       durationMinutes: saved.durationMinutes,
       leadMinutes: saved.leadMinutes,
+      color: saved.color,
       createdAt: saved.createdAt,
       updatedAt: saved.updatedAt,
     }

@@ -13,6 +13,7 @@ export class ListTimeBlockPresets {
       title: preset.title,
       durationMinutes: preset.durationMinutes,
       leadMinutes: preset.leadMinutes,
+      color: preset.color,
       createdAt: preset.createdAt,
       updatedAt: preset.updatedAt,
     }))

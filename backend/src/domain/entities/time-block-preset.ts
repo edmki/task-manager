@@ -4,6 +4,7 @@ export interface TimeBlockPresetProps {
   title: string
   durationMinutes: number
   leadMinutes: number
+  color: string | null
   createdAt: Date
   updatedAt: Date
 }
@@ -35,6 +36,12 @@ function assertLead(minutes: number): void {
   }
 }
 
+function assertColor(color: string | null): void {
+  if (color !== null && !/^#[0-9A-Fa-f]{6}$/.test(color)) {
+    throw new Error('TimeBlockPreset color must be a valid hex color or null')
+  }
+}
+
 export class TimeBlockPreset {
   private readonly props: TimeBlockPresetProps
 
@@ -42,6 +49,7 @@ export class TimeBlockPreset {
     assertTitle(props.title)
     assertDuration(props.durationMinutes)
     assertLead(props.leadMinutes)
+    assertColor(props.color)
     this.props = {
       ...props,
       createdAt: new Date(props.createdAt),
@@ -63,6 +71,9 @@ export class TimeBlockPreset {
   }
   get leadMinutes() {
     return this.props.leadMinutes
+  }
+  get color() {
+    return this.props.color
   }
   get createdAt() {
     return new Date(this.props.createdAt)
@@ -86,6 +97,12 @@ export class TimeBlockPreset {
   updateLeadMinutes(minutes: number): void {
     assertLead(minutes)
     this.props.leadMinutes = minutes
+    this.props.updatedAt = new Date()
+  }
+
+  updateColor(color: string | null): void {
+    assertColor(color)
+    this.props.color = color
     this.props.updatedAt = new Date()
   }
 

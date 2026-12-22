@@ -3,7 +3,10 @@ import { Repository } from 'typeorm'
 import { TimeBlockPreset } from '../../../domain/entities/time-block-preset'
 import { TimeBlockPresetRepository } from '../../../domain/repositories/time-block-preset-repository'
 import { TimeBlockPresetSchema } from '../schemas/time-block-preset.schema'
+import { isUniqueViolation } from './helpers/is-unique-violation'
+import { ConflictException } from '@nestjs/common'
 
+const TITLE_UNIQUE_CONSTRAINT = 'uq_time_block_presets_user_title_active'
 export class PostgresTimeBlockPresetRepository implements TimeBlockPresetRepository {
   constructor(
     @InjectRepository(TimeBlockPresetSchema)
@@ -11,9 +14,18 @@ export class PostgresTimeBlockPresetRepository implements TimeBlockPresetReposit
   ) {}
 
   async save(preset: TimeBlockPreset): Promise<TimeBlockPreset> {
-    const schema = this.toSchema(preset)
-    const saved = await this.repository.save(schema)
-    return this.toDomain(saved)
+    try {
+      const schema = this.toSchema(preset)
+      const saved = await this.repository.save(schema)
+      return this.toDomain(saved)
+    } catch (error) {
+      if (isUniqueViolation(error, TITLE_UNIQUE_CONSTRAINT)) {
+        throw new ConflictException(
+          'Already exists a time block preset with this title.',
+        )
+      }
+      throw error
+    }
   }
 
   async delete(presetId: string): Promise<void> {
@@ -37,6 +49,7 @@ export class PostgresTimeBlockPresetRepository implements TimeBlockPresetReposit
       title: schema.title,
       durationMinutes: schema.durationMinutes,
       leadMinutes: schema.leadMinutes,
+      color: schema.color,
       createdAt: schema.createdAt,
       updatedAt: schema.updatedAt,
     })
@@ -48,6 +61,7 @@ export class PostgresTimeBlockPresetRepository implements TimeBlockPresetReposit
     schema.title = preset.title
     schema.durationMinutes = preset.durationMinutes
     schema.leadMinutes = preset.leadMinutes
+    schema.color = preset.color
     schema.userId = preset.userId
     schema.createdAt = preset.createdAt
     schema.updatedAt = preset.updatedAt

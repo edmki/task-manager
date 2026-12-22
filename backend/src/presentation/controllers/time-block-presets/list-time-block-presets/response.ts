@@ -13,6 +13,9 @@ export class TimeBlockPresetResponse {
   @ApiProperty({ example: 10 })
   leadMinutes: number
 
+  @ApiProperty({ example: '#FF0000', nullable: true })
+  color: string | null
+
   @ApiProperty({ example: '2026-01-01T12:00:00.000Z' })
   createdAt: Date
 
